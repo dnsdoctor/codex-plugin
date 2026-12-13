@@ -40,7 +40,9 @@ summary and wait for "what next?".
   `p=quarantine`. `p=reject` is never derived from a scan: only `get_readiness`
   on a monitored domain, from its DMARC report evidence, can give that step,
   and when its record is withheld you relay `withheld_reason`, never compose it.
-- A scan result is a public report page at `https://dnsdoctor.dev/scan/<domain>`.
+- A scan saves its result as a report page at `https://dnsdoctor.dev/scan/<domain>`, which
+  anyone who types that address can open; one first made through an agent is kept out of search
+  engines and the sitemap.
   If the user wants a domain kept private, do not scan it.
 
 ## Explain it for a non-expert
@@ -269,8 +271,8 @@ this list, so add no fact of your own there.
    If they have no domain yet and are choosing a name: suggest candidates, call
    `check_domain_names` once with up to 50, never say "available" (relay
    `not_registered` as "the registry has no registration" and the `caveat`).
-2. **Scan.** Say in one line that the scan publishes a public report page for
-   the domain, and scan only if that is fine. Call `scan_domain` with it.
+2. **Scan.** Say in one line that the scan saves a report page for the domain that
+   anyone who types its address can open, and scan only if that is fine. Call `scan_domain` with it.
 3. **Summarize failing-first, then the next step, in the same reply.**
    `fail`, then `warn`, then a one-line "the rest passed". Plain language: what
    is wrong and why it matters for their mail.
