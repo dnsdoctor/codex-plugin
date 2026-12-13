@@ -9,6 +9,8 @@ audits, MX, DNS health, blacklists and domain/SSL expiry. Every fix record is ge
 validated by a deterministic engine — RFC grammar plus the SPF 10-lookup
 counter — **never an LLM guess**.
 
+Plain-English explanations of problems found, when shown, and the website comparison in lookalike watch results are written by an AI model run by OpenAI. Pass/fail verdicts and every DNS record come from deterministic code, never from a model. AI input is capped at a small part of the lookalike threat score and of the email test's 10-point score; the email test's inbox estimate is based on an AI read.
+
 ## What's inside
 
 ```
